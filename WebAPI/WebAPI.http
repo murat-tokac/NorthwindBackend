@@ -1,6 +1,14 @@
-@WebAPI_HostAddress = http://localhost:5277
+@host = http://localhost:5277
 
-GET {{WebAPI_HostAddress}}/weatherforecast/
-Accept: application/json
+POST {{host}}/api/auth/register
+Content-Type: application/json
+
+{
+  "email": "test@example.com",
+  "password": "Test1234!",
+  "firstName": "Test",
+  "lastName": "User"
+}
 
 ###
+GET {{host}}/api/categories/getall

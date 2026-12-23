@@ -35,7 +35,7 @@ namespace Business.Concrete
             };
 
             _userService.Add(user);
-            return new SuccessDataResult<User>(user, Messages.UserRegistered); // Messages.UserRegistered tanımı yoksa "Kayıt oldu" yazabilirsin.
+            return new SuccessDataResult<User>(user, Messages.UserRegistered);
         }
 
         public IDataResult<User> Login(UserForLoginDto userForLoginDto)
