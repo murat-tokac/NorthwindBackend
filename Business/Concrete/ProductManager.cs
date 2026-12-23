@@ -21,7 +21,13 @@ namespace Business.Concrete
 
         public IDataResult<Product> GetById(int productId)
         {
-            return new SuccessDataResult<Product>(_productDal.Get(p => p.ProductID == productId));
+            var product = _productDal.Get(p => p.ProductID == productId);
+            if (product == null)
+            {
+                return new ErrorDataResult<Product>(Messages.ProductNotFound);
+            }
+
+            return new SuccessDataResult<Product>(product);
         }
 
         public IDataResult<List<Product>> GetList()
@@ -36,19 +42,28 @@ namespace Business.Concrete
 
         public IResult Add(Product product)
         {
-            //Business codes
             _productDal.Add(product);
             return new SuccessResult(Messages.ProductAdded);
         }
 
         public IResult Delete(Product product)
         {
+            if (_productDal.Get(p => p.ProductID == product.ProductID) == null)
+            {
+                return new ErrorResult(Messages.ProductNotFound);
+            }
+
             _productDal.Delete(product);
             return new SuccessResult(Messages.ProductDeleted);
         }
 
         public IResult Update(Product product)
         {
+            if (_productDal.Get(p => p.ProductID == product.ProductID) == null)
+            {
+                return new ErrorResult(Messages.ProductNotFound);
+            }
+
             _productDal.Update(product);
             return new SuccessResult(Messages.ProductUpdated);
         }

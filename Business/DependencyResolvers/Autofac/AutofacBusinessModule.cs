@@ -1,7 +1,6 @@
 ﻿using Autofac;
 using Business.Abstract;
 using Business.Concrete;
-using Business.Concrete.Business.Concrete;
 using Core.Utilities.Security.Jwt;
 using DataAccess.Abstract;
 using DataAccess.Concrete.EntityFramework;

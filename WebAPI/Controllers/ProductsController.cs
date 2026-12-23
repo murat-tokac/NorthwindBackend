@@ -51,10 +51,11 @@ namespace WebAPI.Controllers
                 return Ok(result.Data);
             }
 
-            return BadRequest(result.Message);
+            return NotFound(result.Message);
         }
 
         [HttpPost("add")]
+        [Authorize(Roles = "Product.Add")]
         public IActionResult Add(Product product)
         {
             var result = _productService.Add(product);
@@ -66,6 +67,7 @@ namespace WebAPI.Controllers
         }
 
         [HttpPost("update")]
+        [Authorize(Roles = "Product.Update")]
         public IActionResult Update(Product product)
         {
             var result = _productService.Update(product);
@@ -77,6 +79,7 @@ namespace WebAPI.Controllers
         }
 
         [HttpPost("delete")]
+        [Authorize(Roles = "Product.Delete")]
         public IActionResult Delete(Product product)
         {
             var result = _productService.Delete(product);

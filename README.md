@@ -24,7 +24,8 @@ WebAPI  ->  Business  ->  DataAccess  ->  Entities
 - Generic repository pattern with Entity Framework Core
 - `IResult` / `IDataResult<T>` return types instead of exceptions for expected failures
 - Dependency injection with Autofac
-- Salted password hashing
+- Password hashing with PBKDF2 and a random salt per user
+- Request validation on registration
 - Login and registration that return a JWT, with role claims read from the database
 
 ## Endpoints
@@ -35,8 +36,10 @@ WebAPI  ->  Business  ->  DataAccess  ->  Entities
 | POST | `/api/auth/login` | Returns a token |
 | GET | `/api/products/getall` | Requires the `Product.List` role |
 | GET | `/api/products/getlistbycategory?categoryId=1` | |
-| GET | `/api/products/getById?productId=1` | |
-| POST | `/api/products/add`, `/update`, `/delete` | Not protected yet |
+| GET | `/api/products/getById?productId=1` | 404 if it does not exist |
+| POST | `/api/products/add` | Requires the `Product.Add` role |
+| POST | `/api/products/update` | Requires the `Product.Update` role |
+| POST | `/api/products/delete` | Requires the `Product.Delete` role |
 | GET | `/api/categories/getall` | |
 
 ## Running it
@@ -75,11 +78,18 @@ Requirements: .NET 10 SDK and SQL Server LocalDB.
    dotnet run --project WebAPI
    ```
 
+New users have no roles. To try the protected endpoints, add a role and log in again:
+
+```sql
+INSERT INTO OperationClaims (Name) VALUES ('Product.List'), ('Product.Add'), ('Product.Update'), ('Product.Delete');
+INSERT INTO UserOperationClaims (UserId, OperationClaimId) SELECT 1, Id FROM OperationClaims;
+```
+
 The signing key in `appsettings.json` is a placeholder for local use. Replace it before running the
 API anywhere else.
 
 ## Possible next steps
 
-- Require roles on the product write endpoints
-- Validation in the business layer
+- Move the connection string to configuration and inject the `DbContext`
+- Validation rules for products
 - Unit tests for the managers
