@@ -1,5 +1,7 @@
 # NorthwindBackend
 
+[![CI](https://github.com/murat-tokac/NorthwindBackend/actions/workflows/ci.yml/badge.svg)](https://github.com/murat-tokac/NorthwindBackend/actions/workflows/ci.yml)
+
 A layered ASP.NET Core Web API on top of the classic Northwind database. I built it during my
 summer 2026 internship to learn layered architecture, dependency injection and JWT authentication.
 
@@ -18,6 +20,7 @@ WebAPI  ->  Business  ->  DataAccess  ->  Entities
 | `DataAccess` | EF Core `NorthwindContext` and one repository per entity |
 | `Entities` | `Product`, `Category` and the login/register DTOs |
 | `Core` | Reusable parts: generic EF repository, `Result` types, hashing, JWT helper |
+| `WebAPI.Tests` | xUnit tests that call the API over HTTP |
 
 ## What it covers
 
@@ -25,7 +28,7 @@ WebAPI  ->  Business  ->  DataAccess  ->  Entities
 - `IResult` / `IDataResult<T>` return types instead of exceptions for expected failures
 - Dependency injection with Autofac
 - Password hashing with PBKDF2 and a random salt per user
-- Request validation on registration
+- Request validation on registration and products
 - Login and registration that return a JWT, with role claims read from the database
 
 ## Endpoints
@@ -88,8 +91,17 @@ INSERT INTO UserOperationClaims (UserId, OperationClaimId) SELECT 1, Id FROM Ope
 The signing key in `appsettings.json` is a placeholder for local use. Replace it before running the
 API anywhere else.
 
+## Tests
+
+```
+dotnet test
+```
+
+The tests start the real API with routing, validation and JWT checks. Only the repositories are replaced
+with in-memory ones, so no database is needed. They cover login, registration, the role of every product
+write endpoint and product validation. The EF Core queries themselves are not covered.
+
 ## Possible next steps
 
 - Move the connection string to configuration and inject the `DbContext`
-- Validation rules for products
-- Unit tests for the managers
+- Tests that run against a real SQL Server
